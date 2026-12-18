@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KISMET — ресторан на Мирзабекова, 20А, Махачкала</title>
+<meta name="description" content="KISMET — премиальный ресторан в Махачкале, ул. Мирзабекова, 20А: белая веранда, шатры в саду, завтраки, кофе, десерты и кухня на гриле.">
+<meta name="theme-color" content="#B86B43">
+<meta property="og:title" content="KISMET — Ресторан в Махачкале">
+<meta property="og:description" content="ул. Мирзабекова, 20А • Белая веранда, шатры, панорама на море и авторская кухня.">
+<meta property="og:image" content="images/12.png">
+<link rel="icon" href="images/1.png">
+<style>
+:root{--bg:#FAF8F5;--sand:#F2ECE4;--g:#1F1C19;--m:#6B655E;--a:#B86B43;--b:rgba(31,28,25,.08);--sh:0 18px 50px rgba(31,28,25,.08);--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--g);line-height:1.5}img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}.serif{font-family:var(--serif)}.accent{color:var(--a)}.muted{color:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:14px;transition:.25s;background:var(--g);color:#fff}.btn:hover{background:var(--a);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--g);border-color:rgba(31,28,25,.2)}.btn-outline:hover{border-color:var(--g);background:transparent;color:var(--g)}
+.btn-sm{padding:9px 16px;font-size:12px}.btn-accent{background:var(--a);color:#fff}.btn-accent:hover{background:#9f5834}
+.chip{padding:8px 16px;border-radius:999px;background:var(--sand);color:#3a352f;font-size:13px;font-weight:600;border:none}.chip.active{background:var(--g);color:#fff}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}.reveal.active{opacity:1;transform:translateY(0)}
+header{position:sticky;top:0;z-index:40;background:rgba(250,248,245,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+.hi{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:.04em}.logo small{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--m);margin-left:8px;font-weight:600}
+nav.desktop{display:flex;gap:22px;font-size:13px;font-weight:600;color:#4a443d}nav.desktop a:hover{color:#000}
+.ha{display:flex;align-items:center;gap:10px}.cart-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(31,28,25,.16);background:#fff;font-size:13px;font-weight:600}
+.badge{background:var(--a);color:#fff;min-width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;padding:0 6px}
+.burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--b);background:#fff;align-items:center;justify-content:center;flex-direction:column;gap:5px}.burger span{width:18px;height:2px;background:var(--g)}
+.mobile-nav{display:none;border-top:1px solid var(--b);background:var(--bg);padding:16px 20px 22px;flex-direction:column;gap:14px;font-weight:600}.mobile-nav.open{display:flex}
+.hero{padding:54px 0 72px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:14px}
+h1.hero-title{font-family:var(--serif);font-size:clamp(42px,6vw,78px);line-height:1.03;margin:0 0 18px;font-weight:700}
+.hero-lead{font-size:18px;color:var(--m);max-width:520px;font-weight:300;margin:0 0 28px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}.hero-meta{font-size:12px;color:var(--m)}
+.hero-photo{border-radius:28px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:4/5;max-width:460px;margin-left:auto;position:relative;background:var(--sand)}.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo-caption{position:absolute;left:22px;bottom:20px;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.55)}.hero-photo-caption b{font-family:var(--serif);font-size:22px;display:block}
+.stats-strip{border-top:1px solid var(--b);border-bottom:1px solid var(--b);background:rgba(255,255,255,.55);padding:22px 0}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stat-num{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--a)}.stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--m);margin-top:4px}
+section{padding:72px 0}.section-head{text-align:center;margin-bottom:36px}.section-head h2{font-family:var(--serif);font-size:clamp(30px,4vw,46px);margin:6px 0 0;font-weight:700}.section-head p{color:var(--m);margin:8px 0 0;font-size:14px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.about-img{border-radius:24px;overflow:hidden;box-shadow:var(--sh);height:440px;background:var(--sand)}.about-img img{width:100%;height:100%;object-fit:cover}
+.about-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.about-mini{border-radius:18px;overflow:hidden;height:140px;background:var(--sand)}.about-mini img{width:100%;height:100%;object-fit:cover}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.feature{background:#fff;border:1px solid var(--b);border-radius:18px;padding:18px}.feature b{display:block;font-size:15px;margin-bottom:4px}.feature span{font-size:13px;color:var(--m)}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.dish-card{background:#fff;border:1px solid var(--b);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}.dish-card:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.dish-img{height:190px;width:100%;object-fit:cover;background:var(--sand)}.dish-body{padding:16px;display:flex;flex-direction:column;flex:1}.dish-title{font-family:var(--serif);font-size:20px;font-weight:700;margin:0 0 6px}.dish-desc{font-size:13px;color:var(--m);margin:0 0 14px;flex:1}
+.dish-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--b);padding-top:12px}.price{font-weight:800;font-size:17px}.price-usd{font-size:11px;color:var(--m);display:block}
+.menu-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}.search-input{flex:1;min-width:220px;padding:12px 18px;border-radius:999px;border:1px solid var(--b);background:#fff;font-size:14px}
+.rate-box{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--m);background:#fff;border:1px solid var(--b);padding:8px 12px;border-radius:999px}.rate-box input{width:64px;border:1px solid var(--b);border-radius:8px;padding:4px 6px;text-align:center}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery-item{position:relative;border-radius:20px;overflow:hidden;height:240px;cursor:pointer;background:var(--sand)}.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.6s}.gallery-item:hover img{transform:scale(1.06)}
+.gallery-tag{position:absolute;left:12px;bottom:12px;background:rgba(31,28,25,.72);color:#fff;font-size:11px;padding:6px 10px;border-radius:999px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}.review-card{background:#fff;border:1px solid var(--b);border-radius:20px;padding:20px}.stars{color:var(--a);font-size:15px;margin-bottom:8px}.review-text{font-size:14px;color:#38332d;margin:0 0 12px}.review-author{font-size:12px;font-weight:700}
+.dark-section{background:var(--g);color:#fff}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}.contact-list{display:flex;flex-direction:column;gap:10px;font-size:14px;color:#ddd6cd;margin:18px 0 24px}
+.map-frame{width:100%;height:330px;border:0;border-radius:22px;border:1px solid rgba(255,255,255,.12)}
+footer{background:var(--sand);border-top:1px solid var(--b);padding:36px 0;text-align:center;font-size:13px;color:var(--m)}.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:10px 0 14px}.footer-links a{text-decoration:underline}
+.modal-backdrop{position:fixed;inset:0;background:rgba(20,17,14,.72);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}
+.modal{background:var(--bg);border-radius:26px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:24px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.3)}.modal.wide{max-width:900px}
+.modal-close{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:#fff;font-size:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--m);margin-bottom:5px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--b);background:#fff;font-size:14px}.field textarea{min-height:76px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--b);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13px}.qty{display:inline-flex;align-items:center;gap:6px}.qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--b);background:var(--sand)}
+.order-box{background:#fff;border:1px solid var(--b);border-radius:18px;padding:16px;margin-top:12px;font-size:13px;white-space:pre-line}.timer-box{background:#FFF7ED;border:1px solid rgba(184,107,67,.35);border-radius:18px;padding:16px;text-align:center;margin:12px 0}.timer-num{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--a)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--g);color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:120}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.admin-list{display:flex;flex-direction:column;gap:10px}.admin-row{background:#fff;border:1px solid var(--b);border-radius:14px;padding:12px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:150;display:none;align-items:center;justify-content:center;padding:20px}.lightbox.open{display:flex}.lightbox img{max-width:92vw;max-height:82vh;border-radius:16px}
+.lightbox-close{position:absolute;top:18px;right:22px;color:#fff;font-size:30px;background:none;border:none}.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:22px}.lightbox-prev{left:18px}.lightbox-next{right:18px}
+@media(max-width:960px){nav.desktop{display:none}.burger{display:flex}.hero-grid,.two-col,.contact-grid{grid-template-columns:1fr}.hero-photo{margin:0 auto;max-width:100%}.stats-grid{grid-template-columns:repeat(2,1fr)}.cards-grid,.gallery-grid,.reviews-grid,.features-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cards-grid,.gallery-grid,.reviews-grid,.features-grid,.form-row{grid-template-columns:1fr}.logo{font-size:23px}.logo small{display:none}.hi{height:64px}section{padding:52px 0}.hero{padding:32px 0 48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hi">
+    <a href="#home" class="logo" id="brand-logo">KISMET <small>Ресторан</small></a>
+    <nav class="desktop">
+      <a href="#about">О ресторане</a><a href="#menu">Меню</a><a href="#gallery">Галерея</a><a href="#booking">Бронь</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="ha">
+      <a id="header-phone" href="tel:+79055852315" class="btn btn-outline btn-sm" style="display:none"></a>
+      <button class="cart-btn" onclick="openModal('cart-modal')">Корзина <span class="badge" id="cart-count">0</span></button>
+      <button class="burger" id="burger"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#about" onclick="closeMobile()">О ресторане</a><a href="#menu" onclick="closeMobile()">Меню</a><a href="#gallery" onclick="closeMobile()">Галерея</a><a href="#booking" onclick="closeMobile()">Забронировать столик</a><a href="#reviews" onclick="closeMobile()">Отзывы</a><a href="#contacts" onclick="closeMobile()">Контакты</a><a href="#" onclick="openAccount();closeMobile();return false">Мои заказы и брони</a>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Махачкала • Мирзабекова, 20А • Premium Minimalism</div>
+      <h1 class="hero-title" id="hero-title">Ресторан <span class="accent">KISMET</span></h1>
+      <p class="hero-lead">Белая веранда, шатры в саду, панорама на море и авторская кухня. Завтраки весь день, кофе, десерты и фирменные блюда на гриле.</p>
+      <div class="hero-actions"><a href="#menu" class="btn">Посмотреть меню</a><a href="#booking" class="btn btn-outline">Забронировать столик</a></div>
+      <div class="hero-meta" id="hero-meta"></div>
+    </div>
+    <div class="hero-photo"><img src="images/12.png" alt="Столик у окна"><div class="hero-photo-caption"><b>KISMET</b><span>ул. Мирзабекова, 20А</span></div></div>
+  </div>
+</section>
+
+<div class="stats-strip"><div class="wrap stats-grid">
+  <div><div class="stat-num">100%</div><div class="stat-label">Свежая кухня</div></div>
+  <div><div class="stat-num">12</div><div class="stat-label">Столиков</div></div>
+  <div><div class="stat-num">СБП</div><div class="stat-label">Онлайн-оплата</div></div>
+  <div><div class="stat-num">4.9★</div><div class="stat-label">Оценка гостей</div></div>
+</div></div>
+
+<section id="about"><div class="wrap two-col">
+  <div class="reveal">
+    <div class="about-img"><img src="images/6.png" alt="Шатры в саду KISMET"></div>
+    <div class="about-mini-grid"><div class="about-mini"><img src="images/3.png" alt="Белая веранда"></div><div class="about-mini"><img src="images/10.png" alt="Терраса"></div></div>
+  </div>
+  <div class="reveal">
+    <div class="eyebrow">Концепция</div>
+    <h2 class="serif" style="font-size:clamp(30px,4vw,44px);margin:0 0 16px">Эстетика, тишина и вкус</h2>
+    <p class="muted" style="font-size:15px">KISMET — пространство, где минимализм встречается с восточным гостеприимством. Белые шатры, живые деревья, панорамные окна и старинный фасад на ул. Мирзабекова, 20А.</p>
+    <p class="muted" style="font-size:15px">Завтраки весь день, кофе, мясные плато на компанию и авторские роллы.</p>
+    <div class="features-grid">
+      <div class="feature"><b>Шатры и веранда</b><span>Банкеты и ужины</span></div>
+      <div class="feature"><b>Завтраки весь день</b><span>Выпечка и кофе</span></div>
+      <div class="feature"><b>Панорама</b><span>Свет и вид на море</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="popular" style="background:#fff;border-top:1px solid var(--b);border-bottom:1px solid var(--b)"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Выбор гостей</div><h2>Популярные блюда</h2></div>
+  <div class="cards-grid" id="popular-grid"></div>
+  <div style="text-align:center;margin-top:24px"><a href="#menu" class="btn btn-accent">Открыть всё меню</a></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Меню ресторана</div><h2>Что приготовить для вас?</h2><p>Цены в рублях и эквивалент в долларах</p></div>
+  <div class="menu-controls">
+    <input class="search-input" id="menu-search" placeholder="Поиск по меню..." oninput="renderMenu()">
+    <div class="rate-box">Курс $: <input type="number" id="usd-rate-input" value="92.5" step="0.1" oninput="setUsdRate(this.value)"><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="show-usd" checked onchange="renderMenu()"> $</label></div>
+  </div>
+  <div class="cats" id="category-chips"></div>
+  <div class="cards-grid" id="menu-grid"></div>
+</div></section>
+
+<section id="gallery" style="background:#fff;border-top:1px solid var(--b);border-bottom:1px solid var(--b)"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Атмосфера</div><h2>Фотогалерея KISMET</h2><p>12 фото ресторана</p></div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</div></section>
+
+<section id="booking"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Бронирование</div><h2>Забронировать столик</h2><p>12 столиков • защита от двойной брони</p></div>
+  <div class="two-col">
+    <form class="reveal" onsubmit="submitBooking(event)" style="background:#fff;border:1px solid var(--b);border-radius:22px;padding:22px">
+      <div class="form-row"><div class="field"><label>Ваше имя *</label><input id="b-name" required></div><div class="field"><label>Телефон *</label><input id="b-phone" required inputmode="tel" maxlength="18" placeholder="+7 (___) ___-__-__"></div></div>
+      <div class="form-row"><div class="field"><label>Дата *</label><input id="b-date" type="date" required></div><div class="field"><label>Время *</label><select id="b-time" required></select></div></div>
+      <div class="form-row"><div class="field"><label>Гостей (1–15)</label><input id="b-guests" type="number" min="1" max="15" value="2" required></div><div class="field"><label>Пожелания</label><input id="b-comment" placeholder="У окна, в шатре..."></div></div>
+      <button class="btn" style="width:100%">Забронировать столик</button>
+      <div id="booking-result" style="margin-top:12px"></div>
+    </form>
+    <div class="reveal">
+      <div class="about-img" style="height:340px"><img src="images/7.png" alt="Романтическая зона"></div>
+      <h3 class="serif" style="margin:16px 0 8px">Мои брони</h3><div id="my-bookings"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="reviews" style="background:#fff;border-top:1px solid var(--b);border-bottom:1px solid var(--b)"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Отзывы</div><h2>Что говорят гости</h2></div>
+  <div class="reviews-grid" id="reviews-grid"></div>
+  <div style="max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--b);border-radius:22px;padding:20px">
+    <h3 class="serif" style="margin:0 0 12px;text-align:center">Оставить отзыв</h3>
+    <form onsubmit="submitReview(event)">
+      <div class="form-row"><div class="field"><label>Имя *</label><input id="r-name" required></div><div class="field"><label>Оценка</label><select id="r-rating"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></div></div>
+      <div class="field"><label>Отзыв *</label><textarea id="r-text" required></textarea></div>
+      <button class="btn" style="width:100%">Отправить отзыв</button>
+    </form>
+  </div>
+</div></section>
+
+<section id="contacts" class="dark-section"><div class="wrap contact-grid">
+  <div>
+    <div class="eyebrow" style="color:#E2A37E">Контакты</div>
+    <h2 class="serif" style="font-size:clamp(30px,4vw,44px);margin:0 0 14px">Ждём вас в KISMET</h2>
+    <div class="contact-list" id="contact-list"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a id="ymaps-link" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.25)" target="_blank">Яндекс.Карты</a>
+      <a id="ynav-link" class="btn btn-accent" target="_blank">Построить маршрут</a>
+    </div>
+  </div>
+  <div><iframe id="yandex-map" class="map-frame" loading="lazy"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="serif" style="font-size:22px;font-weight:700;color:var(--g);margin-bottom:6px" id="footer-brand">KISMET</div>
+  <div class="footer-links">
+    <a href="#menu">Меню</a><a href="#booking">Бронь столика</a><a href="#" onclick="openAccount();return false">Мои заказы</a><a href="#" onclick="openPrivacy();return false">Политика</a><a href="#" onclick="openAdmin();return false">Админ-панель</a>
+  </div>
+  <div id="footer-payment"></div>
+  <div style="margin-top:8px">© <span id="year-now"></span> KISMET • ул. Мирзабекова, 20А, Махачкала</div>
+</div></footer>
+
+<div class="modal-backdrop" id="cart-modal" onclick="backdropClose(event,'cart-modal')"><div class="modal">
+  <button class="modal-close" onclick="closeModal('cart-modal')">✕</button>
+  <h2 class="serif" style="margin:0 0 12px">Корзина и заказ</h2>
+  <div id="cart-items"></div>
+  <div style="display:flex;justify-content:space-between;font-weight:800;margin:14px 0"><span>Итого:</span><span id="cart-total">0 ₽</span></div>
+  <form onsubmit="submitOrder(event)">
+    <div class="form-row"><div class="field"><label>Имя *</label><input id="o-name" required></div><div class="field"><label>Телефон *</label><input id="o-phone" required inputmode="tel" maxlength="18" placeholder="+7 (___) ___-__-__"></div></div>
+    <div class="form-row"><div class="field"><label>Получение</label><select id="o-delivery" onchange="toggleAddress()"><option value="Самовывоз">Самовывоз</option><option value="Доставка">Доставка</option></select></div><div class="field"><label>Оплата</label><select id="o-payment"><option value="СБП">СБП (перевод по номеру)</option><option value="Карта">Банковская карта</option><option value="При получении">При получении</option></select></div></div>
+    <div class="field" id="o-address-wrap" style="display:none"><label>Адрес доставки *</label><input id="o-address"></div>
+    <div class="form-row"><div class="field"><label>Время получения</label><input id="o-time" placeholder="Например, 19:30"></div><div class="field"><label>Комментарий</label><input id="o-comment"></div></div>
+    <button class="btn" style="width:100%">Подтвердить заказ →</button>
+  </form>
+  <div id="order-result"></div>
+</div></div>
+
+<div class="modal-backdrop" id="account-modal" onclick="backdropClose(event,'account-modal')"><div class="modal wide">
+  <button class="modal-close" onclick="closeModal('account-modal')">✕</button>
+  <h2 class="serif" style="margin:0 0 10px">Мои заказы и брони</h2>
+  <div id="account-modal-body"></div>
+</div></div>
+
+<div class="modal-backdrop" id="admin-modal" onclick="backdropClose(event,'admin-modal')"><div class="modal wide">
+  <button class="modal-close" onclick="closeModal('admin-modal')">✕</button>
+  <h2 class="serif" style="margin:0 0 10px">Админ-панель KISMET</h2>
+  <div id="admin-auth">
+    <p class="muted" style="font-size:13px">PIN администратора (по умолчанию <b>1234</b>)</p>
+    <div class="field" style="max-width:220px"><input id="admin-pin" type="password" placeholder="PIN"></div>
+    <button class="btn btn-sm" onclick="checkAdminPin()">Войти</button>
+    <span id="admin-pin-err" style="color:#b91c1c;font-size:12px;margin-left:8px"></span>
+  </div>
+  <div id="admin-panel" style="display:none"></div>
+</div></div>
+
+<div class="modal-backdrop" id="privacy-modal" onclick="backdropClose(event,'privacy-modal')"><div class="modal">
+  <button class="modal-close" onclick="closeModal('privacy-modal')">✕</button>
+  <h2 class="serif" style="margin:0 0 10px">Политика конфиденциальности</h2>
+  <div class="muted" style="font-size:13px;display:flex;flex-direction:column;gap:10px">
+    <p>1. Сайт KISMET (ул. Мирзабекова, 20А, Махачкала) обрабатывает имя, телефон, адрес доставки и комментарий, указанные при заказе или бронировании.</p>
+    <p>2. Данные используются для обработки заказа, брони и связи с гостем.</p>
+    <p>3. Данные сохраняются локально в браузере (localStorage).</p>
+  </div>
+</div></div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lightboxStep(-1,event)">‹</button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-nav lightbox-next" onclick="lightboxStep(1,event)">›</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ADDRESS = "ул. Мирзабекова, 20А, Махачкала";
+const DEFAULT_SETTINGS = {
+  brand:"KISMET", phone:"8-905-585-23-15", phoneTel:"+79055852315",
+  sbpPhone:"+7 905 585 23 15", whatsapp:"79055852315",
+  telegram:"https://t.me/ynxexny",
+  address:ADDRESS, workOpen:"10:00", workClose:"23:30",
+  usdRate:92.5, tablesCount:12, adminPin:"1234"
+};
+const CATEGORIES = [
+  {id:"breakfast",name:"Завтраки"},{id:"coffee",name:"Кофейные напитки"},
+  {id:"desserts",name:"Десерты"},{id:"kitchen",name:"Кухня KISMET"},{id:"drinks",name:"Напитки и чай"}
+];
+const DEFAULT_DISHES = [
+  {id:"d1",cat:"breakfast",name:"Авокадо-тост",desc:"Ремесленный хлеб, гуакамоле, яйцо пашот, кунжут и зелень.",price:590,img:"images/9.png",popular:true},
+  {id:"d2",cat:"breakfast",name:"Английский завтрак",desc:"Глазунья, бекон, сосиски, томаты черри, тосты и масло.",price:890,img:"images/9.png",popular:true},
+  {id:"d3",cat:"breakfast",name:"Сырники со сметаной",desc:"Домашние сырники, густая сметана и ягодный джем.",price:450,img:"images/9.png",popular:false},
+  {id:"d4",cat:"breakfast",name:"Бенедикт с лососем",desc:"Бриошь, слабосолёный лосось, яйцо пашот и голландез.",price:790,img:"images/2.png",popular:true},
+  {id:"d5",cat:"breakfast",name:"Круассан с начинкой",desc:"Слоёный круассан с сыром, ветчиной или шоколадом.",price:380,img:"images/9.png",popular:false},
+  {id:"d6",cat:"coffee",name:"Эспрессо",desc:"Концентрированный кофе из свежеобжаренной арабики.",price:190,img:"images/11.png",popular:false},
+  {id:"d7",cat:"coffee",name:"Американо",desc:"Эспрессо с горячей водой — чистый вкус зерна.",price:230,img:"images/11.png",popular:false},
+  {id:"d8",cat:"coffee",name:"Капучино",desc:"Эспрессо с бархатным взбитым молоком.",price:290,img:"images/11.png",popular:true},
+  {id:"d9",cat:"coffee",name:"Латте",desc:"Мягкий кофейно-молочный напиток.",price:320,img:"images/11.png",popular:false},
+  {id:"d10",cat:"coffee",name:"Флэт уайт",desc:"Двойной ристретто с плотной молочной пенкой.",price:330,img:"images/11.png",popular:false},
+  {id:"d11",cat:"coffee",name:"Раф",desc:"Сливочный кофе с ванилью и нежной пенкой.",price:390,img:"images/11.png",popular:true},
+  {id:"d12",cat:"coffee",name:"Матча-латте",desc:"Японский зелёный чай матча с молоком.",price:420,img:"images/2.png",popular:false},
+  {id:"d13",cat:"desserts",name:"Тирамису",desc:"Маскарпоне, эспрессо и какао на савоярди.",price:490,img:"images/11.png",popular:true},
+  {id:"d14",cat:"desserts",name:"Чизкейк",desc:"Классический сливочный чизкейк.",price:450,img:"images/2.png",popular:false},
+  {id:"d15",cat:"desserts",name:"Медовик",desc:"Домашний медовый торт с заварным кремом.",price:420,img:"images/2.png",popular:false},
+  {id:"d16",cat:"desserts",name:"Шоколадный фондан",desc:"Тёплый шоколадный кекс с жидкой серединой.",price:520,img:"images/11.png",popular:true},
+  {id:"d17",cat:"desserts",name:"Круассан",desc:"Хрустящий французский круассан к кофе.",price:250,img:"images/9.png",popular:false},
+  {id:"d18",cat:"kitchen",name:"Мясное плато KISMET",desc:"Шашлыки и люля-кебаб с лепёшкой, луком и гранатом.",price:2490,img:"images/4.png",popular:true},
+  {id:"d19",cat:"kitchen",name:"Роллы запечённые",desc:"Роллы с лососем, сливочным сыром и соусом спайси.",price:690,img:"images/5.png",popular:true},
+  {id:"d20",cat:"kitchen",name:"Хинкали (5 шт.)",desc:"Сочные грузинские хинкали ручной лепки.",price:550,img:"images/9.png",popular:false},
+  {id:"d21",cat:"kitchen",name:"Салат с курицей",desc:"Листья, кукуруза, томаты и обжаренная грудка.",price:520,img:"images/2.png",popular:false},
+  {id:"d22",cat:"kitchen",name:"Тандырная лепёшка",desc:"Горячая узбекская лепёшка к столу.",price:90,img:"images/9.png",popular:false},
+  {id:"d23",cat:"drinks",name:"Грузинский чай",desc:"Чёрный или зелёный чай в чайнике на компанию.",price:390,img:"images/2.png",popular:false},
+  {id:"d24",cat:"drinks",name:"Ягодный морс",desc:"Домашний морс из свежих ягод.",price:320,img:"images/12.png",popular:false}
+];
+const GALLERY = [
+  {src:"images/1.png",tag:"Фасад KISMET"},{src:"images/2.png",tag:"Столик у окна"},
+  {src:"images/3.png",tag:"Белая веранда"},{src:"images/4.png",tag:"Мясное плато"},
+  {src:"images/5.png",tag:"Авторские роллы"},{src:"images/6.png",tag:"Шатры в саду"},
+  {src:"images/7.png",tag:"Романтическая зона"},{src:"images/8.png",tag:"Вечерняя веранда"},
+  {src:"images/9.png",tag:"Завтрак"},{src:"images/10.png",tag:"Терраса"},
+  {src:"images/11.png",tag:"Ужин при свечах"},{src:"images/12.png",tag:"Панорама на море"}
+];
+const DEFAULT_REVIEWS = [
+  {id:"r1",name:"Мадина",rating:5,text:"Невероятный вид, белые шатры и нежнейшие завтраки!",status:"APPROVED"},
+  {id:"r2",name:"Артём",rating:5,text:"Мясное плато и роллы — огонь. Атмосфера премиум.",status:"APPROVED"},
+  {id:"r3",name:"Рустам",rating:5,text:"Брали столик на террасе на закате. Вернёмся снова.",status:"APPROVED"}
+];
+function fixPaths(o){
+  if(!o)return o;
+  if(typeof o==="string")return o.replace(/\.jpg$/i,".png");
+  if(Array.isArray(o))return o.map(fixPaths);
+  if(typeof o==="object"){const c={};for(const k in o)c[k]=fixPaths(o[k]);return c}
+  return o;
+}
+function load(k,f){try{const v=localStorage.getItem(k);return v?fixPaths(JSON.parse(v)):f}catch{return f}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+let settings=Object.assign({},DEFAULT_SETTINGS,load("kismet_settings",{}));
+if(!settings.address||settings.address.includes("Приморский"))settings.address=ADDRESS;
+let dishes=load("kismet_dishes",DEFAULT_DISHES);
+let reviews=load("kismet_reviews",DEFAULT_REVIEWS);
+let orders=load("kismet_orders",[]),bookings=load("kismet_bookings",[]),cart=load("kismet_cart",[]);
+let activeCategory="all",lightboxIndex=0,timerInterval=null;
+
+function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function rub(n){return Math.round(Number(n)||0).toLocaleString("ru-RU")+" ₽"}
+function usd(n){return "$"+(Number(n)/Number(settings.usdRate||92.5)).toFixed(1)}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("show"),2200)}
+function openModal(id){document.getElementById(id).classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open");if(id==="cart-modal")clearInterval(timerInterval)}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+function closeMobile(){document.getElementById("mobile-nav").classList.remove("open")}
+function maskPhone(el){
+  el.addEventListener("focus",()=>{if(!el.value)el.value="+7 "});
+  el.addEventListener("input",()=>{
+    let d=el.value.replace(/\D/g,"");if(!d){el.value="";return}
+    if(d.startsWith("8"))d="7"+d.slice(1);if(!d.startsWith("7"))d="7"+d;if(d.length>11)d=d.slice(0,11);
+    let r="+7";if(d.length>1)r+=" ("+d.slice(1,4);if(d.length>=5)r+=") "+d.slice(4,7);if(d.length>=8)r+="-"+d.slice(7,9);if(d.length>=10)r+="-"+d.slice(9,11);
+    el.value=r;
+  });
+}
+function applySettings(){
+  document.getElementById("brand-logo").innerHTML=esc(settings.brand)+' <small>Ресторан</small>';
+  document.getElementById("footer-brand").textContent=settings.brand;
+  document.getElementById("hero-title").innerHTML='Ресторан <span class="accent">'+esc(settings.brand)+'</span>';
+  document.getElementById("hero-meta").textContent=settings.address+" • Ежедневно "+settings.workOpen+"–"+settings.workClose;
+  const hp=document.getElementById("header-phone");hp.href="tel:"+settings.phoneTel;hp.style.display="inline-flex";hp.textContent="📞 "+settings.phone;
+  document.getElementById("usd-rate-input").value=settings.usdRate;
+  const addrQ=encodeURIComponent(settings.address);
+  document.getElementById("contact-list").innerHTML=`
+    <div>📍 ${esc(settings.address)}</div>
+    <div>📞 <a href="tel:${esc(settings.phoneTel)}" style="text-decoration:underline">${esc(settings.phone)}</a></div>
+    <div><a href="https://wa.me/${esc(settings.whatsapp)}" target="_blank" style="text-decoration:underline">WhatsApp</a> • <a href="${esc(settings.telegram)}" target="_blank" style="text-decoration:underline">Telegram</a></div>
+    <div>🕒 Ежедневно ${esc(settings.workOpen)}–${esc(settings.workClose)}</div>`;
+  document.getElementById("ymaps-link").href=`https://yandex.ru/maps/?text=${addrQ}`;
+  document.getElementById("ynav-link").href=`https://yandex.ru/maps/?rtext=~${addrQ}&rtt=auto`;
+  document.getElementById("yandex-map").src=`https://yandex.ru/map-widget/v1/?text=${addrQ}&z=17`;
+  document.getElementById("footer-payment").textContent=`Оплата: СБП (${settings.sbpPhone}) • Карта • При получении`;
+  document.getElementById("year-now").textContent=new Date().getFullYear();
+}
+function renderCategories(){
+  const all=[{id:"all",name:"Все"}].concat(CATEGORIES);
+  document.getElementById("category-chips").innerHTML=all.map(c=>`<button class="chip ${activeCategory===c.id?'active':''}" onclick="setCategory('${c.id}')">${esc(c.name)}</button>`).join("");
+}
+function setCategory(id){activeCategory=id;renderCategories();renderMenu()}
+function setUsdRate(v){settings.usdRate=Number(v)||92.5;save("kismet_settings",settings);renderMenu();renderPopular()}
+function dishCard(d){
+  const showUsd=document.getElementById("show-usd")?.checked!==false;
+  return `<div class="dish-card"><img class="dish-img" src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy"><div class="dish-body"><h3 class="dish-title">${esc(d.name)}</h3><p class="dish-desc">${esc(d.desc)}</p><div class="dish-footer"><div><span class="price">${rub(d.price)}</span>${showUsd?`<span class="price-usd">≈ ${usd(d.price)}</span>`:""}</div><button class="btn btn-sm" onclick="addToCart('${d.id}')">+ В корзину</button></div></div></div>`;
+}
+function renderMenu(){
+  const q=(document.getElementById("menu-search")?.value||"").trim().toLowerCase();
+  const list=dishes.filter(d=>(activeCategory==="all"||d.cat===activeCategory)&&(!q||d.name.toLowerCase().includes(q)||d.desc.toLowerCase().includes(q)));
+  document.getElementById("menu-grid").innerHTML=list.length?list.map(dishCard).join(""):`<p class="muted">Ничего не найдено.</p>`;
+}
+function renderPopular(){document.getElementById("popular-grid").innerHTML=dishes.filter(d=>d.popular).slice(0,6).map(dishCard).join("")}
+function renderGallery(){
+  document.getElementById("gallery-grid").innerHTML=GALLERY.map((g,i)=>`<div class="gallery-item" onclick="openLightbox(${i})"><img src="${esc(g.src)}" alt="${esc(g.tag)}" loading="lazy"><span class="gallery-tag">${esc(g.tag)}</span></div>`).join("");
+}
+function openLightbox(i){lightboxIndex=i;document.getElementById("lightbox-img").src=GALLERY[i].src;document.getElementById("lightbox").classList.add("open")}
+function closeLightbox(e){if(e&&e.target.closest(".lightbox-nav"))return;document.getElementById("lightbox").classList.remove("open")}
+function lightboxStep(d,e){e.stopPropagation();lightboxIndex=(lightboxIndex+d+GALLERY.length)%GALLERY.length;document.getElementById("lightbox-img").src=GALLERY[lightboxIndex].src}
+function addToCart(id){
+  const d=dishes.find(x=>x.id===id);if(!d)return;const f=cart.find(x=>x.id===id);
+  if(f)f.qty++;else cart.push({id,qty:1});
+  save("kismet_cart",cart);updateCartBadge();toast(d.name+" добавлено");
+}
+function updateCartBadge(){document.getElementById("cart-count").textContent=cart.reduce((s,i)=>s+i.qty,0);renderCart()}
+function changeQty(id,delta){const it=cart.find(x=>x.id===id);if(!it)return;it.qty+=delta;if(it.qty<=0)cart=cart.filter(x=>x.id!==id);save("kismet_cart",cart);updateCartBadge()}
+function removeCartItem(id){cart=cart.filter(x=>x.id!==id);save("kismet_cart",cart);updateCartBadge()}
+function cartDetails(){let total=0;const lines=[];cart.forEach(i=>{const d=dishes.find(x=>x.id===i.id);if(!d)return;const sum=d.price*i.qty;total+=sum;lines.push({name:d.name,qty:i.qty,sum})});return{total,lines}}
+function renderCart(){
+  const box=document.getElementById("cart-items");if(!box)return;
+  if(!cart.length){box.innerHTML=`<p class="muted" style="font-size:13px">Корзина пуста.</p>`;document.getElementById("cart-total").textContent="0 ₽";return}
+  box.innerHTML=cart.map(i=>{const d=dishes.find(x=>x.id===i.id);if(!d)return "";
+    return `<div class="cart-item"><div><b>${esc(d.name)}</b><br><span class="muted">${rub(d.price)} × ${i.qty} = ${rub(d.price*i.qty)}</span></div><div class="qty"><button onclick="changeQty('${d.id}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${d.id}',1)">+</button><button onclick="removeCartItem('${d.id}')" style="color:#b91c1c">✕</button></div></div>`;
+  }).join("");
+  document.getElementById("cart-total").textContent=rub(cartDetails().total);
+}
+function toggleAddress(){document.getElementById("o-address-wrap").style.display=document.getElementById("o-delivery").value==="Доставка"?"block":"none"}
+function submitOrder(e){
+  e.preventDefault();if(!cart.length){toast("Корзина пуста");return}
+  const name=document.getElementById("o-name").value.trim(),phone=document.getElementById("o-phone").value.trim();
+  const delivery=document.getElementById("o-delivery").value,address=document.getElementById("o-address").value.trim();
+  const payment=document.getElementById("o-payment").value,time=document.getElementById("o-time").value.trim(),comment=document.getElementById("o-comment").value.trim();
+  if(!name||phone.length<6){toast("Введите имя и телефон");return}
+  if(delivery==="Доставка"&&!address){toast("Укажите адрес");return}
+  const {total,lines}=cartDetails();const num="KSM-"+Math.floor(1000+Math.random()*9000);
+  const order={id:"o_"+Date.now(),number:num,name,phone,delivery,address:delivery==="Доставка"?address:"",payment,time,comment,items:lines,totalRub:total,totalUsd:Number((total/settings.usdRate).toFixed(2)),status:payment==="При получении"?"Принят":"Новый",paymentStatus:payment==="При получении"?"При получении":"Ожидает оплаты",createdAt:new Date().toLocaleString("ru-RU")};
+  orders.unshift(order);save("kismet_orders",orders);
+  const rb=document.getElementById("order-result");
+  if(payment==="СБП"){
+    rb.innerHTML=`<div class="order-box"><b>✅ Заказ #${num} сформирован!</b>\nК оплате: <b>${rub(total)}</b>\nНомер для СБП: <b>${esc(settings.sbpPhone)}</b>\nКомментарий: <b>#${num}</b>\n<button class="btn btn-sm btn-accent" style="margin-top:8px" onclick="copyText('${esc(settings.sbpPhone)} | Сумма: ${total} ₽ | Комментарий: #${num}')">Скопировать реквизиты</button></div><div class="timer-box"><div style="font-size:11px;text-transform:uppercase;color:#6B655E">Осталось на оплату</div><div class="timer-num" id="pay-timer">05:00</div></div><button class="btn" style="width:100%;background:#16a34a;margin-bottom:8px" onclick="markOrderPaid('${order.id}')">✅ Я оплатил(а)</button><button class="btn btn-outline" style="width:100%" onclick="sendOrderTo('wa','${order.id}')">Отправить заказ в WhatsApp</button>`;
+    startPayTimer();
+  }else{
+    rb.innerHTML=`<div class="order-box"><b>✅ Заказ #${num} принят!</b>\nСумма: <b>${rub(total)}</b>\nСпособ: ${esc(payment)}\nМы свяжемся по телефону ${esc(phone)}.</div><button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="sendOrderTo('wa','${order.id}')">Отправить заказ в WhatsApp</button>`;
+  }
+  cart=[];save("kismet_cart",cart);updateCartBadge();renderAccount();
+}
+function startPayTimer(){
+  clearInterval(timerInterval);let left=300;
+  timerInterval=setInterval(()=>{left--;const el=document.getElementById("pay-timer");if(!el)return;if(left<=0){clearInterval(timerInterval);el.textContent="00:00";return}el.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")},1000);
+}
+function markOrderPaid(id){const o=orders.find(x=>x.id===id);if(!o)return;o.status="Оплачен";o.paymentStatus="Ожидает проверки";save("kismet_orders",orders);clearInterval(timerInterval);toast("Отмечено! Админ проверит поступление");renderAccount()}
+function copyText(text){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>toast("Скопировано"))}else{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Скопировано")}}
+function sendOrderTo(ch,id){
+  const o=orders.find(x=>x.id===id);if(!o)return;
+  const text=`Заказ #${o.number}\nИмя: ${o.name}\nТелефон: ${o.phone}\n${o.delivery}${o.address?" ("+o.address+")":""}\nОплата: ${o.payment}\n${o.items.map(i=>i.name+" ×"+i.qty).join(", ")}\nИтого: ${rub(o.totalRub)}`;
+  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`,"_blank");
+}
+function initBookingSlots(){
+  const sel=document.getElementById("b-time");
+  const [oh]=settings.workOpen.split(":").map(Number),[ch]=settings.workClose.split(":").map(Number);
+  let opts="";for(let h=oh;h<ch;h++){const t=String(h).padStart(2,"0")+":00";opts+=`<option value="${t}">${t}</option>`}
+  sel.innerHTML=opts;const today=new Date().toISOString().slice(0,10);
+  document.getElementById("b-date").min=today;if(!document.getElementById("b-date").value)document.getElementById("b-date").value=today;
+}
+function submitBooking(e){
+  e.preventDefault();
+  const name=document.getElementById("b-name").value.trim(),phone=document.getElementById("b-phone").value.trim();
+  const date=document.getElementById("b-date").value,time=document.getElementById("b-time").value;
+  const guests=Number(document.getElementById("b-guests").value),comment=document.getElementById("b-comment").value.trim();
+  if(!name||phone.length<6||!date||!time||guests<1||guests>15){toast("Проверьте данные");return}
+  const same=bookings.filter(b=>b.date===date&&b.time===time&&b.status!=="Отменена");
+  if(same.length>=settings.tablesCount){document.getElementById("booking-result").innerHTML=`<div class="order-box" style="border-color:#fca5a5"><b>❌ Все столики на это время заняты.</b> Выберите другое время.</div>`;return}
+  const busy=new Set(same.map(b=>b.table));let table=1;while(busy.has(table))table++;
+  const code="BK-"+Math.floor(100+Math.random()*900);
+  bookings.unshift({id:"b_"+Date.now(),code,name,phone,date,time,guests,table,comment,status:"Подтверждена",createdAt:new Date().toLocaleString("ru-RU")});
+  save("kismet_bookings",bookings);
+  document.getElementById("booking-result").innerHTML=`<div class="order-box"><b>✅ Столик забронирован!</b>\nКод: <b>${code}</b>\nСтолик №${table} • ${date} в ${time} • гостей: ${guests}</div>`;
+  e.target.reset();initBookingSlots();renderMyBookings();renderAccount();
+}
+function renderMyBookings(){
+  const box=document.getElementById("my-bookings");if(!box)return;
+  const active=bookings.filter(b=>b.status!=="Отменена").slice(0,5);
+  box.innerHTML=active.length?active.map(b=>`<div class="cart-item"><div><b>${esc(b.code)}</b> • ${esc(b.date)} ${esc(b.time)} • Стол №${b.table}</div><button class="btn btn-sm btn-outline" onclick="cancelBooking('${b.id}')">Отменить</button></div>`).join(""):`<p class="muted" style="font-size:13px">Активных броней нет.</p>`;
+}
+function cancelBooking(id){const b=bookings.find(x=>x.id===id);if(!b)return;b.status="Отменена";save("kismet_bookings",bookings);renderMyBookings();renderAccount();toast("Бронь отменена")}
+function renderReviews(){
+  document.getElementById("reviews-grid").innerHTML=reviews.filter(r=>r.status==="APPROVED").map(r=>`<div class="review-card"><div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p class="review-text">«${esc(r.text)}»</p><div class="review-author">${esc(r.name)}</div></div>`).join("");
+}
+function submitReview(e){
+  e.preventDefault();const name=document.getElementById("r-name").value.trim(),rating=Number(document.getElementById("r-rating").value),text=document.getElementById("r-text").value.trim();
+  if(!name||!text)return;reviews.unshift({id:"r_"+Date.now(),name,rating,text,status:"APPROVED"});save("kismet_reviews",reviews);renderReviews();e.target.reset();toast("Спасибо за отзыв!")
+}
+function renderAccount(){
+  const ho=orders.length?orders.map(o=>`<div class="admin-row"><div><b>#${esc(o.number)}</b> • ${esc(o.createdAt)} • ${rub(o.totalRub)}<br><span class="muted">${esc(o.delivery)} • ${esc(o.payment)} • <b>${esc(o.status)}</b></span></div></div>`).join(""):`<p class="muted">Заказов пока нет.</p>`;
+  const hb=bookings.length?bookings.map(b=>`<div class="admin-row"><div><b>${esc(b.code)}</b> • ${esc(b.date)} ${esc(b.time)} • Стол №${b.table} • ${esc(b.status)}</div>${b.status!=="Отменена"?`<button class="btn btn-sm btn-outline" onclick="cancelBooking('${b.id}')">Отменить</button>`:""}</div>`).join(""):`<p class="muted">Броней нет.</p>`;
+  document.getElementById("account-modal-body").innerHTML=`<h3 class="serif">Мои заказы</h3><div class="admin-list" style="margin-bottom:18px">${ho}</div><h3 class="serif">Мои бронирования</h3><div class="admin-list">${hb}</div>`;
+}
+function openAccount(){renderAccount();openModal("account-modal")}
+function openAdmin(){openModal("admin-modal")}
+function checkAdminPin(){
+  if(document.getElementById("admin-pin").value!==settings.adminPin){document.getElementById("admin-pin-err").textContent="Неверный PIN";return}
+  document.getElementById("admin-auth").style.display="none";document.getElementById("admin-panel").style.display="block";renderAdmin("orders");
+}
+function renderAdmin(tab){
+  const p=document.getElementById("admin-panel");
+  const tabs=`<div class="admin-tabs">${["orders","bookings","dishes","reviews","settings","stats"].map(t=>`<button class="chip ${tab===t?'active':''}" onclick="renderAdmin('${t}')">${({orders:"Заказы",bookings:"Брони",dishes:"Блюда",reviews:"Отзывы",settings:"Настройки",stats:"Статистика"})[t]}</button>`).join("")}</div>`;
+  let b="";
+  if(tab==="orders")b=orders.length?orders.map(o=>`<div class="admin-row"><div><b>#${esc(o.number)}</b> • ${esc(o.name)} (${esc(o.phone)}) • ${rub(o.totalRub)}<br><span class="muted">${o.items.map(i=>esc(i.name)+"×"+i.qty).join(", ")}</span></div><select onchange="updateOrderStatus('${o.id}',this.value)">${["Новый","Принят","Готовится","Готов","Оплачен","Завершён","Отменён"].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join("")}</select></div>`).join(""):`<p class="muted">Заказов нет.</p>`;
+  else if(tab==="bookings")b=bookings.length?bookings.map(x=>`<div class="admin-row"><div><b>${esc(x.code)}</b> • ${esc(x.name)} (${esc(x.phone)}) • ${esc(x.date)} ${esc(x.time)} • Стол №${x.table} • ${esc(x.status)}</div><div><button class="btn btn-sm" onclick="setBookingStatus('${x.id}','Подтверждена')">Подтв.</button> <button class="btn btn-sm btn-outline" onclick="setBookingStatus('${x.id}','Отменена')">Отмена</button></div></div>`).join(""):`<p class="muted">Броней нет.</p>`;
+  else if(tab==="dishes")b=`<div style="background:#fff;border:1px solid var(--b);border-radius:16px;padding:14px;margin-bottom:14px"><b>Добавить блюдо</b><div class="form-row" style="margin-top:8px"><div class="field"><label>Название</label><input id="ad-name"></div><div class="field"><label>Цена ₽</label><input id="ad-price" type="number"></div></div><div class="form-row"><div class="field"><label>Описание</label><input id="ad-desc"></div><div class="field"><label>Фото (images/1.png…12.png)</label><input id="ad-img" value="images/4.png"></div></div><div class="form-row"><div class="field"><label>Категория</label><select id="ad-cat">${CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join("")}</select></div><div class="field"><label>Популярное</label><select id="ad-pop"><option value="false">Нет</option><option value="true">Да</option></select></div></div><button class="btn btn-sm" onclick="adminAddDish()">Добавить</button></div>`+dishes.map(d=>`<div class="admin-row"><div><b>${esc(d.name)}</b> — ${rub(d.price)} <span class="muted">(${esc(d.cat)})</span></div><div><button class="btn btn-sm btn-outline" onclick="adminEditPrice('${d.id}')">Цена</button> <button class="btn btn-sm btn-outline" onclick="adminDeleteDish('${d.id}')">Удалить</button></div></div>`).join("");
+  else if(tab==="reviews")b=reviews.length?reviews.map(r=>`<div class="admin-row"><div><b>${esc(r.name)}</b> (${r.rating}★): «${esc(r.text)}» — <i>${esc(r.status)}</i></div><div><button class="btn btn-sm" onclick="setReviewStatus('${r.id}','APPROVED')">Одобрить</button> <button class="btn btn-sm btn-outline" onclick="setReviewStatus('${r.id}','REJECTED')">Отклонить</button></div></div>`).join(""):`<p class="muted">Отзывов нет.</p>`;
+  else if(tab==="settings")b=`<div class="form-row"><div class="field"><label>Название</label><input id="s-brand" value="${esc(settings.brand)}"></div><div class="field"><label>Курс $</label><input id="s-usd" type="number" step="0.1" value="${settings.usdRate}"></div></div><div class="form-row"><div class="field"><label>Телефон</label><input id="s-phone" value="${esc(settings.phone)}"></div><div class="field"><label>Телефон tel:</label><input id="s-phonetel" value="${esc(settings.phoneTel)}"></div></div><div class="form-row"><div class="field"><label>Номер СБП</label><input id="s-sbp" value="${esc(settings.sbpPhone)}"></div><div class="field"><label>WhatsApp (цифры)</label><input id="s-wa" value="${esc(settings.whatsapp)}"></div></div><div class="form-row"><div class="field"><label>Telegram ссылка</label><input id="s-tg" value="${esc(settings.telegram)}"></div><div class="field"><label>Адрес</label><input id="s-address" value="${esc(settings.address)}"></div></div><div class="form-row"><div class="field"><label>Открытие</label><input id="s-open" value="${esc(settings.workOpen)}"></div><div class="field"><label>Закрытие</label><input id="s-close" value="${esc(settings.workClose)}"></div></div><div class="form-row"><div class="field"><label>Столиков</label><input id="s-tables" type="number" value="${settings.tablesCount}"></div><div class="field"><label>PIN админа</label><input id="s-pin" value="${esc(settings.adminPin)}"></div></div><button class="btn" onclick="adminSaveSettings()">Сохранить</button>`;
+  else{const rev=orders.filter(o=>o.status==="Оплачен"||o.status==="Завершён").reduce((s,o)=>s+o.totalRub,0);b=`<div class="admin-row"><b>Заказов:</b> ${orders.length}</div><div class="admin-row"><b>Выручка (оплачено):</b> ${rub(rev)}</div><div class="admin-row"><b>Броней:</b> ${bookings.length}</div><div class="admin-row"><b>Блюд:</b> ${dishes.length}</div>`}
+  p.innerHTML=tabs+`<div class="admin-list">${b}</div>`;
+}
+function updateOrderStatus(id,st){const o=orders.find(x=>x.id===id);if(!o)return;o.status=st;if(st==="Оплачен")o.paymentStatus="Оплачен";save("kismet_orders",orders);renderAccount();toast("Статус обновлён")}
+function setBookingStatus(id,st){const x=bookings.find(b=>b.id===id);if(!x)return;x.status=st;save("kismet_bookings",bookings);renderAdmin("bookings");renderMyBookings();renderAccount()}
+function adminAddDish(){
+  const name=document.getElementById("ad-name").value.trim(),price=Number(document.getElementById("ad-price").value),desc=document.getElementById("ad-desc").value.trim(),img=document.getElementById("ad-img").value.trim()||"images/4.png",cat=document.getElementById("ad-cat").value,popular=document.getElementById("ad-pop").value==="true";
+  if(!name||!price||!desc){toast("Заполните поля");return}
+  dishes.unshift({id:"d_"+Date.now(),name,desc,price,img,cat,popular});save("kismet_dishes",dishes);renderMenu();renderPopular();renderAdmin("dishes");toast("Блюдо добавлено");
+}
+function adminEditPrice(id){const d=dishes.find(x=>x.id===id);if(!d)return;const v=prompt("Новая цена ₽:",d.price);if(v===null)return;const n=Number(v);if(n>0){d.price=n;save("kismet_dishes",dishes);renderMenu();renderPopular();renderAdmin("dishes")}}
+function adminDeleteDish(id){if(!confirm("Удалить блюдо?"))return;dishes=dishes.filter(x=>x.id!==id);save("kismet_dishes",dishes);renderMenu();renderPopular();renderAdmin("dishes")}
+function setReviewStatus(id,st){const r=reviews.find(x=>x.id===id);if(!r)return;r.status=st;save("kismet_reviews",reviews);renderReviews();renderAdmin("reviews")}
+function adminSaveSettings(){
+  settings.brand=document.getElementById("s-brand").value.trim()||"KISMET";
+  settings.usdRate=Number(document.getElementById("s-usd").value)||92.5;
+  settings.phone=document.getElementById("s-phone").value.trim();
+  settings.phoneTel=document.getElementById("s-phonetel").value.trim();
+  settings.sbpPhone=document.getElementById("s-sbp").value.trim();
+  settings.whatsapp=document.getElementById("s-wa").value.trim();
+  settings.telegram=document.getElementById("s-tg").value.trim();
+  settings.address=document.getElementById("s-address").value.trim()||ADDRESS;
+  settings.workOpen=document.getElementById("s-open").value.trim()||"10:00";
+  settings.workClose=document.getElementById("s-close").value.trim()||"23:30";
+  settings.tablesCount=Number(document.getElementById("s-tables").value)||12;
+  settings.adminPin=document.getElementById("s-pin").value.trim()||"1234";
+  save("kismet_settings",settings);applySettings();initBookingSlots();renderMenu();renderPopular();toast("Сохранено");
+}
+function openPrivacy(){openModal("privacy-modal")}
+window.addEventListener('error',(e)=>{const img=e.target;if(!img||img.tagName!=='IMG')return;const src=img.getAttribute('src')||'';if(/\.jpg$/i.test(src))img.src=src.replace(/\.jpg$/i,'.png')},true);
+document.getElementById("burger").onclick=()=>document.getElementById("mobile-nav").classList.toggle("open");
+maskPhone(document.getElementById("b-phone"));maskPhone(document.getElementById("o-phone"));
+applySettings();renderCategories();renderPopular();renderMenu();renderGallery();renderReviews();initBookingSlots();renderMyBookings();updateCartBadge();renderAccount();
+const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("active")})},{threshold:0.08});
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
